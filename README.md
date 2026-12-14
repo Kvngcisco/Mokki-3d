@@ -3,7 +3,7 @@
 Premium full-3D Web3/memecoin rebuild of the MOKKI DAO site, created for side-by-side comparison with the original site in [Kvngcisco/mokki](https://github.com/Kvngcisco/mokki).
 
 - Same words, sections and links as the original
-- Both original videos kept, plus two cinematic video-ad breaks
+- Both original videos kept
 - Mascot prominent throughout
 - Light mode / dark mode toggle
 - 12 memes (6 original + 6 new mascot memes)
