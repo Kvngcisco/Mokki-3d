@@ -545,6 +545,68 @@ html[data-theme="light"] .warn h3[style]{color:#b3261e!important}
   body,header.site,footer.site,.ticker,.glass,.btn,.chip,.theme-toggle,#gl{transition:none}
 }
 </style>
+
+<style id="video-ads">
+/* ===== VIDEO AD BREAKS: full-bleed, labeled, never blank/invisible ===== */
+.ad-break{width:100%;margin:0;border-radius:0;border-left:none;border-right:none;
+  border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);
+  aspect-ratio:16/9;max-height:660px;min-height:520px;display:flex;opacity:1;transform:none;
+  background:radial-gradient(900px 520px at 82% 18%,rgba(255,197,61,.38),transparent 60%),
+    radial-gradient(760px 520px at 8% 88%,rgba(255,95,162,.34),transparent 62%),
+    radial-gradient(700px 480px at 55% 0%,rgba(59,107,255,.4),transparent 60%),
+    linear-gradient(140deg,#1a1038,#0b0b1e 58%,#241243)}
+.ad-break::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;z-index:5;
+  background:linear-gradient(92deg,transparent,var(--gold),#fff3cf,var(--orange),var(--pink),transparent);
+  background-size:220% 100%;animation:adBorder 3.2s linear infinite}
+@keyframes adBorder{to{background-position:-220% 0}}
+.ad-break::after{content:"";position:absolute;top:0;bottom:0;width:34%;left:-45%;z-index:2;pointer-events:none;
+  transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,243,207,.16),transparent);
+  animation:adShine 5.5s ease-in-out infinite}
+@keyframes adShine{0%,55%{left:-45%}90%,100%{left:125%}}
+.ad-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:88% 100%;z-index:0;opacity:.95}
+.ad-break video{z-index:1}
+.ad-shade{z-index:2}
+.ad-inner{z-index:3;flex:1;width:min(1240px,100%);margin-inline:auto;min-height:0;
+  padding:clamp(56px,6vw,72px) clamp(22px,4.4vw,48px) 84px}
+.ad-badge{position:absolute;z-index:6;left:18px;top:18px;display:inline-flex;align-items:center;gap:8px;
+  padding:9px 16px;border-radius:999px;background:linear-gradient(92deg,#FFC53D,#F28C28);color:#221300;
+  font-family:"Baloo 2",Inter,sans-serif;font-weight:800;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;
+  box-shadow:0 12px 30px rgba(242,140,40,.55)}
+.ad-badge i{font-style:normal;animation:adPulse 1.6s ease-in-out infinite}
+@keyframes adPulse{50%{transform:scale(1.35)}}
+.ad-toggle{z-index:6;background:rgba(7,7,17,.78);border:2px solid rgba(255,197,61,.75);color:#FFC53D;font-weight:900}
+.ad-title{color:#fff6e5}
+.ad-title .word{opacity:1;transform:none}
+.ad-break.in .ad-title .word{animation:kineticIn .75s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(var(--i)*.13s)}
+@keyframes kineticIn{from{opacity:0;transform:translateY(34px) rotateX(70deg)}to{opacity:1;transform:none}}
+.ad-coin{position:absolute;z-index:2;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;pointer-events:none;
+  font-family:"Baloo 2",Inter,sans-serif;font-weight:800;color:#7a4a00;font-size:1.05rem;
+  background:radial-gradient(circle at 35% 30%,#ffe9a8,#ffc53d 58%,#c47b12);
+  border:2px solid rgba(255,255,255,.55);box-shadow:0 14px 28px rgba(0,0,0,.5);animation:coinFloat 4.6s ease-in-out infinite}
+@keyframes coinFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-20px) rotate(10deg)}}
+.ad-marquee{position:absolute;left:0;right:0;bottom:0;z-index:4;overflow:hidden;padding:10px 0;
+  background:linear-gradient(92deg,#FFC53D,#F28C28 42%,#FF5FA2 78%,#7a4dff);box-shadow:0 -14px 36px rgba(0,0,0,.45)}
+.ad-marquee-track{display:flex;width:max-content;animation:tick 20s linear infinite}
+.ad-marquee span{font-family:"Baloo 2",Inter,sans-serif;font-weight:800;font-size:1.02rem;color:#221300;
+  padding:0 20px;white-space:nowrap;text-transform:uppercase;letter-spacing:.03em}
+.ad-marquee span i{font-style:normal;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.sn1{font-size:.78rem;white-space:nowrap}
+.ad-sub{max-width:640px}
+html[data-theme="light"] .ad-break{color:#fff6e5}
+html[data-theme="light"] .ad-break .ad-kicker{color:#38E1FF}
+@media(max-width:720px){
+  .ad-break{aspect-ratio:auto;max-height:none;min-height:620px}
+  .ad-inner{grid-template-columns:1fr;align-items:end;min-height:0;padding:64px 20px 76px}
+  .ad-fallback{object-position:100% 100%;opacity:.8}
+  .ad-mascot{width:min(54vw,215px)}
+  .ad-coin{width:36px;height:36px;font-size:.9rem}
+  .ad-badge{font-size:.82rem;padding:8px 13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ad-break::before,.ad-break::after,.ad-marquee-track,.ad-coin,.ad-badge i{animation:none}
+  .ad-break.in .ad-title .word{animation:none}
+}
+</style>
 </head>
 <body>
 <div class="cosmos" aria-hidden="true"></div>
@@ -825,12 +887,37 @@ footer h4{font-family:"Baloo 2";font-size:1.15rem;margin:0 0 16px}
       <div class="badge-float glass b1"><small>Tax</small><span class="big">0.14% / 4%</span></div>
       <div class="badge-float glass b2"><span class="big">Ownership Renounced ✓</span></div>
       <div class="badge-float glass b3"><small>Supply</small><span class="big">1,000,000,000</span></div>
-      <span class="side-note sn1">NO SUIT. ALL MOKKI.</span>
+      <span class="side-note sn1">Built by the Herd. Owned by the Community.</span>
       <span class="side-note sn2">SINCE THE COMMUNITY SAID SO</span>
     </div>
   </div>
   <div class="scroll-cue"><span class="wheel"></span>Scroll</div>
 </section>
+
+<!-- VIDEO AD BREAK 1 -->
+<div class="ad-break" data-ad id="video-ad-1" role="region" aria-label="Video ad: Built for the Community">
+  <img class="ad-fallback" src="https://raw.githubusercontent.com/Kvngcisco/mokki/main/public/assets/mascot.png" alt="" aria-hidden="true">
+  <video data-ad-video src="https://raw.githubusercontent.com/Kvngcisco/mokki/main/public/assets/mokki-intro.mp4" poster="https://raw.githubusercontent.com/Kvngcisco/mokki/main/public/assets/mascot.png" muted loop playsinline preload="metadata" aria-label="MOKKI intro video ad"></video>
+  <div class="ad-shade"></div>
+  <span class="ad-badge"><i>▶</i> Video Ad · 1</span>
+  <span class="sparkle" style="left:6%;top:16%">✦</span><span class="sparkle" style="left:44%;top:10%;animation-delay:.7s">✦</span><span class="sparkle" style="right:12%;top:22%;animation-delay:1.3s">✦</span>
+  <span class="ad-coin" style="left:47%;top:16%" aria-hidden="true">M</span><span class="ad-coin" style="right:6%;top:44%;animation-delay:1.1s" aria-hidden="true">M</span><span class="ad-coin" style="left:44%;bottom:15%;animation-delay:2s" aria-hidden="true">M</span>
+  <button class="ad-toggle" data-ad-toggle aria-label="Play video">▶</button>
+  <div class="ad-inner">
+    <div>
+      <p class="ad-kicker">MOKKI CAM · 001</p>
+      <h2 class="ad-title"><span class="word" style="--i:0">Built</span> <span class="word" style="--i:1">for</span> <span class="word" style="--i:2">the</span> <span class="word hl" style="--i:3">Community</span></h2>
+      <p class="ad-sub">Built by the Herd. Owned by the Community.</p>
+      <svg class="ad-line" viewBox="0 0 340 26" aria-hidden="true"><path d="M6 18 C 80 4, 150 24, 220 12 S 320 8, 334 14"/></svg>
+      <div class="ad-ctas">
+        <a class="btn primary" href="https://pancakeswap.finance/swap?outputCurrency=0x26B9fe87c94ce0535b7B5f4f4Dda03480Fa98B39" target="_blank" rel="noopener">Buy $MOKKI</a>
+        <a class="btn blue" href="https://t.me/mokkidaocoin" target="_blank" rel="noopener">Join Telegram</a>
+      </div>
+    </div>
+    <img class="ad-mascot" src="https://raw.githubusercontent.com/Kvngcisco/mokki/main/public/assets/mascot.png" alt="MOKKI mascot" loading="lazy">
+  </div>
+  <div class="ad-marquee" aria-hidden="true"><div class="ad-marquee-track"><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>Built by the Herd. Owned by the Community. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>Built by the Herd. Owned by the Community. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span></div></div>
+</div>
 
 <!-- LIVE MARKET -->
 <section id="market">
@@ -868,26 +955,6 @@ footer h4{font-family:"Baloo 2";font-size:1.15rem;margin:0 0 16px}
 </section>
 
 
-<!-- VIDEO AD BREAK 1 -->
-<div class="ad-break reveal" data-ad>
-  <video src="https://raw.githubusercontent.com/Kvngcisco/mokki/main/public/assets/mokki-intro.mp4" poster="https://raw.githubusercontent.com/Kvngcisco/mokki/main/public/assets/mascot.png" muted loop playsinline preload="none" aria-label="MOKKI intro video"></video>
-  <div class="ad-shade"></div>
-  <span class="sparkle" style="left:6%;top:12%">✦</span><span class="sparkle" style="left:44%;top:8%;animation-delay:.7s">✦</span><span class="sparkle" style="right:12%;top:20%;animation-delay:1.3s">✦</span>
-  <button class="ad-toggle" data-ad-toggle aria-label="Pause video">❚❚</button>
-  <div class="ad-inner">
-    <div>
-      <p class="ad-kicker">MOKKI CAM · 001</p>
-      <h2 class="ad-title"><span class="word" style="--i:0">Built</span> <span class="word" style="--i:1">for</span> <span class="word" style="--i:2">the</span> <span class="word hl" style="--i:3">Community</span></h2>
-      <p class="ad-sub">NO SUIT. ALL MOKKI.</p>
-      <svg class="ad-line" viewBox="0 0 340 26" aria-hidden="true"><path d="M6 18 C 80 4, 150 24, 220 12 S 320 8, 334 14"/></svg>
-      <div class="ad-ctas">
-        <a class="btn primary" href="https://pancakeswap.finance/swap?outputCurrency=0x26B9fe87c94ce0535b7B5f4f4Dda03480Fa98B39" target="_blank" rel="noopener">Buy $MOKKI</a>
-        <a class="btn blue" href="https://t.me/mokkidaocoin" target="_blank" rel="noopener">Join Telegram</a>
-      </div>
-    </div>
-    <img class="ad-mascot" src="https://raw.githubusercontent.com/Kvngcisco/mokki/main/public/assets/mascot.png" alt="MOKKI mascot" loading="lazy">
-  </div>
-</div>
 
 <!-- ABOUT -->
 <section id="about">
@@ -1001,7 +1068,7 @@ footer h4{font-family:"Baloo 2";font-size:1.15rem;margin:0 0 16px}
   </div>
 </section>
 
-<div class="band " aria-hidden="true"><div class="band-track"><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>NO SUIT. ALL MOKKI. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>NO SUIT. ALL MOKKI. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span style="display:contents"><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>NO SUIT. ALL MOKKI. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>NO SUIT. ALL MOKKI. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span></span></div></div>
+<div class="band " aria-hidden="true"><div class="band-track"><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>Built by the Herd. Owned by the Community. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>Built by the Herd. Owned by the Community. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span style="display:contents"><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>Built by the Herd. Owned by the Community. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>Built by the Herd. Owned by the Community. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span></span></div></div>
 <!-- LAUNCHPAD -->
 <section id="launchpad">
   <div class="wrap">
@@ -1309,7 +1376,7 @@ footer h4{font-family:"Baloo 2";font-size:1.15rem;margin:0 0 16px}
   </div>
 </section>
 
-<div class="band rev" aria-hidden="true"><div class="band-track"><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>NO SUIT. ALL MOKKI. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>NO SUIT. ALL MOKKI. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span style="display:contents"><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>NO SUIT. ALL MOKKI. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>NO SUIT. ALL MOKKI. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span></span></div></div>
+<div class="band rev" aria-hidden="true"><div class="band-track"><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>Built by the Herd. Owned by the Community. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>Built by the Herd. Owned by the Community. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span style="display:contents"><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>Built by the Herd. Owned by the Community. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>Built by the Herd. Owned by the Community. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span></span></div></div>
 <!-- ROADMAP -->
 <section id="roadmap">
   <div class="wrap">
@@ -1383,17 +1450,20 @@ footer h4{font-family:"Baloo 2";font-size:1.15rem;margin:0 0 16px}
 
 
 <!-- VIDEO AD BREAK 2 -->
-<div class="ad-break reveal" data-ad>
-  <video src="https://raw.githubusercontent.com/Kvngcisco/mokki/main/public/assets/mokki-about.mp4" poster="https://raw.githubusercontent.com/Kvngcisco/mokki/main/public/assets/mascot.png" muted loop playsinline preload="none" aria-label="About MOKKI DAO video"></video>
+<div class="ad-break" data-ad id="video-ad-2" role="region" aria-label="Video ad: Welcome to the herd">
+  <img class="ad-fallback" src="https://raw.githubusercontent.com/Kvngcisco/mokki/main/public/assets/mascot.png" alt="" aria-hidden="true">
+  <video data-ad-video src="https://raw.githubusercontent.com/Kvngcisco/mokki/main/public/assets/mokki-about.mp4" poster="https://raw.githubusercontent.com/Kvngcisco/mokki/main/public/assets/mascot.png" muted loop playsinline preload="metadata" aria-label="About MOKKI DAO video ad"></video>
   <div class="ad-shade"></div>
-  <span class="sparkle" style="left:8%;top:14%">✦</span><span class="sparkle" style="left:52%;top:9%;animation-delay:.9s">✦</span><span class="sparkle" style="right:10%;top:24%;animation-delay:1.6s">✦</span>
-  <button class="ad-toggle" data-ad-toggle aria-label="Pause video">❚❚</button>
+  <span class="ad-badge"><i>▶</i> Video Ad · 2</span>
+  <span class="sparkle" style="left:8%;top:16%">✦</span><span class="sparkle" style="left:52%;top:11%;animation-delay:.9s">✦</span><span class="sparkle" style="right:10%;top:26%;animation-delay:1.6s">✦</span>
+  <span class="ad-coin" style="left:50%;top:14%;animation-delay:.6s" aria-hidden="true">M</span><span class="ad-coin" style="right:5%;top:48%;animation-delay:1.7s" aria-hidden="true">M</span><span class="ad-coin" style="left:5%;bottom:26%;animation-delay:2.4s" aria-hidden="true">M</span>
+  <button class="ad-toggle" data-ad-toggle aria-label="Play video">▶</button>
   <div class="ad-inner">
     <div>
       <p class="ad-kicker">$MOKKI · BNB Smart Chain</p>
       <h2 class="ad-title"><span class="word" style="--i:0">Welcome</span> <span class="word" style="--i:1">to</span> <span class="word" style="--i:2">the</span> <span class="word hl" style="--i:3">herd!</span> <span class="word" style="--i:4">🐂</span></h2>
       <p class="ad-sub">The community IS the team.</p>
-      <p class="ad-sub" style="color:var(--cream);font-size:clamp(1rem,2vw,1.25rem);margin-top:8px">Be part of the MOKKI movement</p>
+      <p class="ad-sub" style="color:#fff6e5;font-size:clamp(1rem,2vw,1.25rem);margin-top:8px">Be part of the MOKKI movement</p>
       <svg class="ad-line" viewBox="0 0 340 26" aria-hidden="true"><path d="M6 14 C 90 24, 160 4, 230 16 S 320 20, 334 10"/></svg>
       <div class="ad-ctas">
         <a class="btn blue" href="https://t.me/mokkidaocoin" target="_blank" rel="noopener">Join Telegram</a>
@@ -1402,6 +1472,7 @@ footer h4{font-family:"Baloo 2";font-size:1.15rem;margin:0 0 16px}
     </div>
     <img class="ad-mascot" src="https://raw.githubusercontent.com/Kvngcisco/mokki/main/public/assets/mascot.png" alt="MOKKI mascot" loading="lazy">
   </div>
+  <div class="ad-marquee" aria-hidden="true"><div class="ad-marquee-track"><span>Welcome to the herd! <i>✦</i></span><span>The community IS the team. <i>✦</i></span><span>Be part of the MOKKI movement <i>✦</i></span><span>$MOKKI <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span>The community IS the team. <i>✦</i></span><span>Be part of the MOKKI movement <i>✦</i></span><span>$MOKKI <i>✦</i></span></div></div>
 </div>
 
 <!-- COMMUNITY -->
@@ -1440,7 +1511,7 @@ footer h4{font-family:"Baloo 2";font-size:1.15rem;margin:0 0 16px}
   </div>
 </section>
 
-<div class="band " aria-hidden="true"><div class="band-track"><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>NO SUIT. ALL MOKKI. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>NO SUIT. ALL MOKKI. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span style="display:contents"><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>NO SUIT. ALL MOKKI. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>NO SUIT. ALL MOKKI. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span></span></div></div>
+<div class="band " aria-hidden="true"><div class="band-track"><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>Built by the Herd. Owned by the Community. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>Built by the Herd. Owned by the Community. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span style="display:contents"><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>Built by the Herd. Owned by the Community. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span><span>$MOKKI <i>✦</i></span><span>Built for the Community <i>✦</i></span><span>Built by the Herd. Owned by the Community. <i>✦</i></span><span>Welcome to the herd! <i>✦</i></span></span></div></div>
 <!-- FAQ -->
 <section id="faq">
   <div class="wrap">
@@ -1684,7 +1755,7 @@ var memes=[
   {scene:"chart",caption:"Mokki checked the chart. Mokki smiled. 📈",cat:"bullish"},
   {scene:"vote",caption:"One vote. One herd. 🏛️",cat:"dao"},
   {scene:"council",caption:"Governance looks good on us 🗳️",cat:"dao"},
-  {scene:"hero",caption:"No suit. All Mokki. 🐂",cat:"community"},
+  {scene:"hero",caption:"Built by the Herd. Owned by the Community. 🐂",cat:"community"},
   {scene:"selfie",caption:"Built for the Community 🤝",cat:"community"}
 ];
 var MASCOT_URL="https://raw.githubusercontent.com/Kvngcisco/mokki/main/public/assets/mascot.png";
@@ -1946,7 +2017,7 @@ if("IntersectionObserver" in window){
     if(e.isIntersecting){var p=e.target.play();if(p&&p.catch)p.catch(function(){});}
     else e.target.pause();
   });},{threshold:.15});
-  document.querySelectorAll("video").forEach(function(v){vio.observe(v);});
+  document.querySelectorAll("video:not([data-ad-video])").forEach(function(v){vio.observe(v);});
 }
 })();
 </script>
@@ -1955,23 +2026,30 @@ if("IntersectionObserver" in window){
 "use strict";
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ad-break pause/play + reduced motion: poster only, no autoplay */
+/* video ad breaks: autoplay muted in viewport, pause offscreen, never invisible */
 document.querySelectorAll("[data-ad]").forEach(function(ad){
   var video=ad.querySelector("video"),btn=ad.querySelector("[data-ad-toggle]"),userPaused=false;
   function sync(){btn.textContent=video.paused?"▶":"❚❚";btn.setAttribute("aria-label",video.paused?"Play video":"Pause video");}
-  btn.addEventListener("click",function(){
-    if(video.paused){userPaused=false;var p=video.play();if(p&&p.catch)p.catch(function(){});}
+  function play(){var p=video.play();if(p&&p.catch)p.catch(function(){sync();});}
+  function toggle(){
+    if(video.paused){userPaused=false;play();}
     else{userPaused=true;video.pause();}
     setTimeout(sync,60);
+  }
+  btn.addEventListener("click",function(e){e.stopPropagation();toggle();});
+  ad.addEventListener("click",function(e){
+    if(e.target.closest("a,button"))return;
+    toggle();
   });
   video.addEventListener("play",sync);video.addEventListener("pause",sync);
-  if(reduced){video.removeAttribute("autoplay");video.pause();sync();}
+  sync();
+  if(reduced){video.removeAttribute("autoplay");video.pause();ad.classList.add("in");sync();}
   else if("IntersectionObserver" in window){
     new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.isIntersecting&&!userPaused){var p=video.play();if(p&&p.catch)p.catch(function(){});}
-      else if(!e.isIntersecting)video.pause();
-    });},{threshold:.2}).observe(ad);
-  }
+      if(e.isIntersecting){ad.classList.add("in");if(!userPaused)play();}
+      else video.pause();
+    });},{threshold:.25}).observe(ad);
+  }else{ad.classList.add("in");play();}
 });
 if(reduced)document.querySelectorAll("video").forEach(function(v){v.removeAttribute("autoplay");v.pause();});
 
